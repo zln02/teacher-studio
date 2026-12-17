@@ -5,15 +5,6 @@
   <img src="docs/assets/banner-light.svg" alt="교사 스튜디오 · 수업 자료 만들기" width="100%">
 </picture>
 
-<p>
-  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-2f6fde?style=flat-square">
-  <img alt="Claude" src="https://img.shields.io/badge/Claude-앱·웹·Code-d97757?style=flat-square">
-  <img alt="Codex" src="https://img.shields.io/badge/Codex-앱·명령창-111111?style=flat-square">
-  <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-6b4fbb?style=flat-square">
-  <img alt="Offline" src="https://img.shields.io/badge/결과물-파일%20하나-1f9d55?style=flat-square">
-  <img alt="Korean" src="https://img.shields.io/badge/선생님%20말-한국어-ff4f7b?style=flat-square">
-</p>
-
 <a href="README.en.md">English</a> · 한국어
 
 # 교사 스튜디오
@@ -22,18 +13,26 @@
 
 「5학년 과학 태양계 퀴즈쇼 만들어 줘. 모둠별로 점수를 세고 정답마다 해설도 보여 줘.」
 
-[실제 제작 예시](#examples) · [설치하기](#install) · [요청 문장 모음](docs/prompts.md) · [앱별 지원 범위](#compatibility) · [공유 전 확인](#responsibility)
+[**수업 자료 시연**](https://zln02.github.io/#s5)　·　[**설문 보고서 검사해 보기**](https://zln02.github.io/#report)　·　[**설치 안내**](INSTALL.md)
 
 </div>
 
-교사가 수업마다 문제와 설명을 바꿔 쓸 수 있도록 **자료 제작과 점검을 8개 스킬로 묶었어요.** 요청에 맞는 도구를 골라 게임이나 슬라이드의 틀에 내용을 넣고, 글자 겹침과 학생 정보 입력란 등을 점검해요. 과목 소개 영상, 가정통신문·공문, 엑셀·CSV 그래프 보고서도 만들 수 있어요.
+### 어떤 자료가 필요한가요?
+
+| 하고 싶은 일 | 확인할 예시 |
+| --- | --- |
+| 수업을 시작하거나 퀴즈를 진행하고 싶어요 | [수업 게임과 발표 자료](#examples) · [요청 문장 모음](docs/prompts.md) |
+| 설문을 그래프로 만들고 숫자가 맞는지 점검하고 싶어요 | [합성 설문 보고서](examples/design-review/data-survey.png) · [오류를 넣어 보는 실습](https://zln02.github.io/#report) |
+| 내 환경에서 쓸 수 있는지 확인하고 싶어요 | [앱별 지원 범위](#compatibility) · [설치 방법](#install) · [공유 전 확인](#responsibility) |
+
+교사 스튜디오는 **자료 제작과 점검을 위한 스킬 8개**로 구성돼요. 수업마다 문제와 설명을 바꾸고 글자 겹침과 학생 정보 입력란을 점검할 수 있어요. 과목 소개 영상, 가정통신문·공문, 엑셀·CSV 그래프 보고서도 만들 수 있어요.
 
 별도 서버를 띄우지 않고 앱의 코드 실행 환경에서 자료를 만듭니다. [교실 도구 검사](skills/teacher-class-tools/scripts/check_tool.py#L135-L202)에서는 타이머가 끝나고 초기화되는지, [보고서 검사](skills/teacher-data/scripts/check_report.py#L155-L223)에서는 그래프와 본문 수치가 집계 결과와 맞는지 확인해요.
 
 <details>
 <summary><strong>보고서 숫자가 틀리면 어떻게 알 수 있나요?</strong></summary>
 
-예시 설문 84건에서 안전 항목의 합계는 364점입니다. 평균은 그래프에서 4.33점, 한 자리로 반올림한 요약에서 4.3점입니다. [검사 코드](tools/test_report_integrity.py)는 이 값을 원자료에서 다시 계산하고, 그래프나 요약 한 곳만 4.2점으로 바꾼 사본을 만들어 해당 오류를 잡는지 확인합니다.
+합성 설문 84건에서 안전 항목의 합계는 364점입니다. 안전 항목의 평균은 약 4.33점입니다. 그래프 데이터에는 4.33을 저장하고, 그래프 화면과 요약문에는 소수점 한 자리로 반올림한 4.3점을 표시합니다. [검사 코드](tools/test_report_integrity.py)는 이 값을 원자료에서 다시 계산하고, 그래프나 요약 한 곳만 4.2점으로 바꾼 사본을 만들어 해당 오류를 잡는지 확인합니다.
 
 저장소 최상위에서 `python3.12 tools/test_report_integrity.py`를 실행하세요. 합성 설문만 사용하며, 실제 학생 자료나 AI 계정은 필요하지 않습니다. 2026년 12월 Codex의 도움으로 추가한 테스트입니다.
 
