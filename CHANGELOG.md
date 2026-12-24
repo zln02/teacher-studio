@@ -1,6 +1,19 @@
 # Changelog
 
 ## [Unreleased]
+### 쉬운 말, 적은 사용량, 약한 모델 (2026-12-23)
+- **길잡이** (`teacher-studio/scripts/coach.py`, `references/ai-plans.json`): 컴퓨터 종류, 쓰는 AI, 요금제, 모델을 보고 이 일에 맞는 모델과 사용량, 바꾸는 법을 이유와 함께 쉬운 말로 알려 줌. 계정은 볼 수 없어서 요금제는 한 번만 묻고 기억함. 모델을 스스로 바꾸지는 않음. 표에는 확인한 날을 적고 90일이 지나면 다시 확인하라고 알림.
+- **약한 모델용 짧은 길** (`references/small-model.md`): Haiku·Luna·Helium이나 무료 요금제는 긴 내용 안내 대신 이 문서 하나만 읽고, 틀에 내용을 채워 하나씩 만듦. 퀴즈쇼는 완성된 틀(`fire`)을 먼저 씀. 같은 부탁(중2 빛과 파동 퀴즈쇼, 4모둠)을 Haiku에게 한 번씩 시켜 보니 519초·도구 20번 → 47초·도구 6번. 고치기 전에는 장식 겹침 점검을 통과하지 못해 AI가 화면을 처음부터 새로 짰음.
+- **장식보다 글자**: 게임 장식이 글자를 가리면 다른 배치를 여러 번 시도하기 전에 장식을 뺀 화면으로 다시 만듦 (`design.deco: quiet`, seed를 정해 둔 경우도 고쳐짐).
+- **쓸데없는 질문 없앰** (`direction.py`): 타이머에 「모둠이 몇 개인가요?」를 묻거나, 번호 뽑기·대진표·점수판·말판·종 울리기를 막연한 요청으로 보던 것을 고침. 축제 홍보물은 날짜를 물음.
+- **문장 하나로 준비** (`START.md`, `scripts/start.py`): 선생님은 문장 하나만 붙여 넣고, AI가 쓰는 곳(Codex, Claude Code, 채팅)을 알아내 내려받기·설치·점검·안내까지 스스로 함. 채팅에서는 설치 없이 그 자리에서 씀.
+- **다른 언어** (`references/code-languages.md`): C++·파이썬·아두이노·Unity·스크래치를 말하면 언제 쓰는지, 준비물, 실행 확인까지 안내하고 만듦. 말하지 않으면 웹(HTML).
+- **가방 파일** `dist/teacher-studio-bag.zip`: 대화창에 끌어다 놓으면 START.md와 start.py가 풀어서 준비함. 겹치는 파일은 한 번만 담아 가벼움.
+- **첫 읽기 줄이기**: teacher-slides SKILL.md 36KB → 29KB, teacher-motion 19KB → 13KB. 필요할 때만 읽는 부분은 `references/*-details.md`로 옮김(내용은 그대로).
+- **말하는 법**: 초등학교 4학년이 알아듣는 말, 부탁과 추천에는 이유 한 문장 (`teacher-language.md` 0절).
+- **낡은 안내 고침**: Gemini CLI → Antigravity, Claude 스킬 올리는 메뉴, 요금제 표. 첫 관문에서 아이모두 자동 안내를 뺌(파일은 남김).
+- 시험 `tools/test_coach.py` (7개).
+
 ### Summary (7 skills, 7 zips)
 - **스킬 7개**: `teacher-studio`(첫 관문·라우터) · `teacher-game` · `teacher-slides`(spec 기반으로 전환) · `teacher-motion` · `teacher-law` · `teacher-class-tools`(타이머·뽑기·모둠·대진표·점수판) · `teacher-data`(엑셀·CSV 분석 보고서). `dist/`에 zip 7개, `tools/sync_shared.py --check`가 공용 복사본·zip을 모두 검사
 - **공용 도구함 확장**: `shared/juice`(Game Wow 키트: 게임 + 수업 도구), `shared/tools/video_eyes.py`(영상 → 장면 사진, 로컬 전용), `shared/vendor/qrcodegen`, `shared/design/styles.py`

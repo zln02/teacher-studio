@@ -28,7 +28,7 @@ PATH = Path.home() / ".teacher-studio" / "prefs.json"
 LEVELS = ["초등학교", "중학교", "고등학교", "특수·기타"]
 DEVICES = {"board": "칠판 TV", "phone": "폰", "tablet": "태블릿", "pc": "개인 PC"}
 DEFAULTS = {"level": "중학교", "subject": "전과목", "device": "board"}
-ALLOWED = set(DEFAULTS)  # only these keys are ever stored
+ALLOWED = set(DEFAULTS) | {"plan"}  # only these keys are ever stored; plan = the AI plan name the user told us
 
 
 OPPOSITES = [("덜 화려하게", "더 화려하게"), ("단순하게", "풍부하게"), ("글씨 크게", "글씨 작게"),
@@ -140,7 +140,7 @@ def save(prefs: dict) -> None:
 def summary(prefs: dict | None = None) -> str:
     """One Korean line for doctor / cards; empty-state text when unset."""
     p = load() if prefs is None else prefs
-    if not p:
+    if not any(k in p for k in DEFAULTS):
         return "아직 없음 (처음 만들 때 한 번만 물어볼게요)"
     return f"{p.get('level', '?')} · {p.get('subject', '?')} · {DEVICES.get(p.get('device', ''), p.get('device', '?'))}"
 
@@ -191,7 +191,7 @@ def main() -> None:
     elif a.cmd == "set":
         p = load()
         for k in ALLOWED:
-            v = getattr(a, k)
+            v = getattr(a, k, None)
             if v:
                 p[k] = v.strip()[:40]
         save(p)

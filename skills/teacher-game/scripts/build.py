@@ -377,6 +377,15 @@ def main() -> int:
     r = subprocess.run([sys.executable, str(HERE / "check_game.py"), str(a.out)], capture_output=True, text=True, encoding="utf-8", errors="replace")
     lines = r.stdout.strip().splitlines()
     overlap = [ln for ln in lines if ln.startswith("FAIL") and ("top bar parts" in ln or "decorations" in ln)]
+    if overlap and not os.environ.get("TS_GAME_RETRY") and str(d0.get("deco", "")) != "quiet":  # words win over ornaments: same look, no props or host
+        print("NOTE 장식이 글자를 가려서 장식을 빼고 다시 만들어요 (design.deco=quiet): " + overlap[0][:120])
+        args = [sys.executable, str(HERE / "build.py"), "--spec", str(a.spec), "--out", str(a.out), "--seed", str(d0["seed"])] + (["--yes"] if getattr(a, "yes", False) else []) + (["--ok-content"] if a.ok_content else [])
+        if a.review is not None:
+            args += ["--review"] + ([a.review] if a.review else [])
+        rr = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", env=dict(os.environ, TS_GAME_RETRY="1", TS_GAME_DECO="quiet"))
+        if rr.returncode in (0, 2):
+            print(rr.stdout.strip())
+            return rr.returncode
     if overlap and seed_free and not os.environ.get("TS_GAME_RETRY"):  # choose a layout that passes: try the next looks ourselves
         print("NOTE 장식·위쪽 표시가 글자와 겹쳐서 다른 배치로 다시 만들어요: " + overlap[0][:120])
         for k in range(1, 4):

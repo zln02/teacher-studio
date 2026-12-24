@@ -2,7 +2,7 @@
 # Copyright 2026 박진영 (zln02)
 """Find out what works in this environment and say it in teacher language.
 
-Usage: python3 doctor.py [--agent claude-app|claude-code|codex|other] [--json]
+Usage: python3 doctor.py [--agent claude-app|claude-code|codex|antigravity|other] [--json]
 Probes the current session without installing tools or changing host settings.
 """
 from __future__ import annotations
@@ -28,6 +28,7 @@ try:
 except ImportError:
     ensure = None
 DOC_SKILLS = {"pptx": "PPT", "docx": "워드", "xlsx": "엑셀", "pdf": "PDF"}
+OS_NAMES = {"Windows": "윈도우", "Darwin": "맥", "Linux": "리눅스 (AI 회사의 컴퓨터일 수 있어요)"}
 NAMES = {"teacher-game": "🎮 수업 게임", "teacher-slides": "🖥 수업 슬라이드", "teacher-motion": "✨ 과목 소개 영상·수업 시작 화면", "teacher-law": "⚖️ 법률 안내", "teacher-class-tools": "🧰 타이머·뽑기·모둠·대진표·점수판", "teacher-data": "📊 엑셀·CSV 분석", "teacher-docs": "📄 공문·가정통신문·한글·워드·PDF"}
 
 
@@ -36,6 +37,8 @@ def guess_agent() -> str:
     env = os.environ
     if any(k.startswith("CODEX") for k in env):
         return "codex"
+    if any(k.startswith("ANTIGRAVITY") for k in env):
+        return "antigravity"
     if Path("/mnt/user-data").exists():
         return "claude-app"
     if env.get("CLAUDECODE") or any(k.startswith("CLAUDE_CODE") for k in env):
@@ -135,7 +138,8 @@ def report(agent: str = "", *, output: Path | None = None, host_skills: list[str
     confirmed = {"yes": "쓸 수 있어요", "no": "이 대화에서는 쓸 수 없어요", "unknown": "아직 확인하지 못했어요"}
     caps["summary"] = "\n".join([
         "🎉 교사 스튜디오 준비 상태",
-        f"· 지금 쓰는 곳: {({'claude-app': 'Claude 앱/웹', 'claude-code': 'Claude Code', 'codex': 'Codex'}).get(agent, agent)}",
+        f"· 지금 쓰는 곳: {({'claude-app': 'Claude 앱/웹', 'claude-code': 'Claude Code', 'codex': 'Codex', 'antigravity': 'Google Antigravity'}).get(agent, '아직 몰라요. 어떤 앱인지 알려 주세요')}",
+        f"· 컴퓨터: {OS_NAMES.get(caps['os'], caps['os'])}",
         f"· 준비된 자료 도구: {', '.join(ready) or '아직 찾지 못했어요'}",
         "· 파일 저장: " + ("선택한 위치에 파일을 저장할 수 있어요" if writable else "이 위치에 파일을 저장할 수 없어요"),
         f"· 대화에서 결과 미리 보기: {confirmed[preview]}",

@@ -254,8 +254,71 @@ def zip_bytes(name: str, data: bytes) -> bytes:
     return data
 
 
+BUNDLE = "teacher-studio-bag.zip"  # every skill in one file, to drop into a chat; START.md + scripts/start.py unpack it
+BAG_COPIES = "copies.json"  # {path: path of the identical file}; start.py puts the copies back (15 MB -> under 6 MB)
+
+
+def _bundle_files() -> dict[str, Path]:
+    want = {".claude-plugin/plugin.json": ROOT / ".claude-plugin" / "plugin.json", "LICENSE": ROOT / "LICENSE", "NOTICE": ROOT / "NOTICE",
+            "START.md": ROOT / "START.md", "scripts/start.py": ROOT / "scripts" / "start.py", "scripts/setup.py": ROOT / "scripts" / "setup.py"}
+    for skill in sorted((ROOT / "skills").iterdir()):
+        if (skill / "SKILL.md").is_file():
+            want.update({f.relative_to(ROOT).as_posix(): f for f in _files(skill)})
+    return want
+
+
+def _bag() -> tuple[dict[str, Path], dict[str, str]]:
+    """Files to store once, and which other paths are byte-for-byte the same file (the shared folders repeat in every skill)."""
+    keep, copies, seen = {}, {}, {}
+    for name, f in _bundle_files().items():
+        data = zip_bytes(name, f.read_bytes())
+        first = seen.setdefault(data, name) if len(data) > 2048 else name
+        if first == name:
+            keep[name] = f
+        else:
+            copies[name] = first
+    return keep, copies
+
+
+def _copies_text(copies: dict[str, str]) -> str:
+    return json.dumps(copies, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
+
+
+def bundle_problems() -> list[str]:
+    path = ROOT / "dist" / BUNDLE
+    want, copies = _bag()
+    if not path.is_file():
+        return [f"missing dist/{BUNDLE}"]
+    try:
+        with zipfile.ZipFile(path) as z:
+            if set(z.namelist()) != set(want) | {BAG_COPIES}:
+                return [f"dist/{BUNDLE} file list is stale"]
+            stale = [n for n, f in want.items() if z.read(n) != zip_bytes(n, f.read_bytes())]
+            if z.read(BAG_COPIES).decode("utf-8") != _copies_text(copies):
+                stale.append(BAG_COPIES)
+    except (OSError, zipfile.BadZipFile) as exc:
+        return [f"cannot read dist/{BUNDLE}: {exc}"]
+    return [f"dist/{BUNDLE} stale: {stale[0]}"] if stale else []
+
+
+def _write_zip(out: Path, files: dict[str, Path], extra: dict[str, str] | None = None) -> None:
+    """LF text, stable ordering, permissions and timestamps."""
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, f in files.items():
+            entry = zipfile.ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            z.writestr(entry, zip_bytes(name, f.read_bytes()), compress_type=zipfile.ZIP_DEFLATED)
+        for name, text in (extra or {}).items():
+            entry = zipfile.ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            z.writestr(entry, text, compress_type=zipfile.ZIP_DEFLATED)
+    print(f"{out.name}: {out.stat().st_size // 1024} KB")
+
+
 def zip_problems(excluded=()) -> list[str]:
-    problems = []
+    problems = [] if excluded else bundle_problems()
     for skill in sorted((ROOT / "skills").iterdir()):
         if skill.name in excluded or not (skill / "SKILL.md").is_file():
             continue
@@ -286,15 +349,10 @@ def package(excluded=()) -> None:
     for skill in sorted((ROOT / "skills").iterdir()):
         if skill.name in excluded or not (skill / "SKILL.md").is_file():
             continue
-        out = dist / f"{skill.name}.zip"
-        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-            for f in _files(skill):
-                name = f.relative_to(skill.parent).as_posix()
-                entry = zipfile.ZipInfo(name)
-                entry.create_system = 3
-                entry.external_attr = 0o100644 << 16
-                z.writestr(entry, zip_bytes(name, f.read_bytes()), compress_type=zipfile.ZIP_DEFLATED)
-        print(f"{out.name}: {out.stat().st_size // 1024} KB")
+        _write_zip(dist / f"{skill.name}.zip", {f.relative_to(skill.parent).as_posix(): f for f in _files(skill)})
+    if not excluded:
+        keep, copies = _bag()
+        _write_zip(dist / BUNDLE, keep, {BAG_COPIES: _copies_text(copies)})
 
 
 def main() -> int:

@@ -14,6 +14,7 @@ In a spec: "design": {"theme": "auto", "mood": "긴장감", "words": ["우주"],
 """
 from __future__ import annotations
 
+import os
 import argparse
 import hashlib
 import json
@@ -260,8 +261,11 @@ def compose(spec: dict, tokens: dict | None = None) -> dict:
     named = named_theme(words + " " + str(d.get("mood", "")))
     cands = RECIPE_HOSTS.get(rid, ["dice", "creature:owl", "none"])
     host_id = cands[_h(key + "h") % len(cands)]
-    if sid == "minimal-premium":
+    quiet = str(d.get("deco", "")) == "quiet" or os.environ.get("TS_GAME_DECO") == "quiet"  # words first: no props, host or scenery
+    if sid == "minimal-premium" or quiet:
         host_id = "none"
+    if quiet:
+        sig = ""
     animal, creature, dice = host_id.startswith("animal:"), host_id.startswith("creature:"), host_id == "dice"
     pal = st["pal"]
     accent = pal.get("accent", "#ffd23f")
@@ -276,7 +280,7 @@ def compose(spec: dict, tokens: dict | None = None) -> dict:
     ptags = {n: sorted(auto_art.PROP_TAGS.get(n, set())) for n in chosen}
     pat_col = pal.get("text", "#ffffff") if not st["dark"] else pal.get("accent", "#ffffff")
     emblem = icons[chosen[0]]
-    shown = chosen if st["props"] else []
+    shown = chosen if st["props"] and not quiet else []
     if animal:
         host_svg_s = auto_art.animal_host(host_id[7:])
     elif creature:
