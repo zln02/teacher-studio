@@ -7,10 +7,13 @@ license: Apache-2.0
 # 교사 스튜디오 — 모든 요청의 첫 관문 (router)
 
 The user (often a teacher who cannot code; also anyone: club, family, shop) asks in plain words. You make it, or plan it with them, fast and at commercial quality.
-Answer in the user's language (Korean by default), plain words, no dev terms (`teacher-game/references/teacher-language.md`). Non-class requests are fine: swap grade/subject for purpose, mood, audience, screen.
+Answer in the user's language (Korean by default) in words a 10-year-old knows: short sentences, one thing per sentence, no dev terms (`teacher-game/references/teacher-language.md`). Whenever you ask, recommend or refuse, add the reason in one short sentence (「글자 크기가 달라져서예요」). Non-class requests are fine: swap grade/subject for purpose, mood, audience, screen.
 Use a matching generator and its checker. Say which checks ran, what could not be checked and whether the requested file was produced.
 **The tools are a floor, not a ceiling** (`shared/content/CONTENT-RULES.md`): they guarantee a file that opens and passes the gate; depth and looks stay your job. Add richer content, drawings and structure whenever you can beat the default (the tool's free fields, or make that part yourself); the user's or your own considered design may replace the tool's look. The gates still apply.
 Run scripts by the short command name: `py` on Windows (no `py`: `python`), `python3` on macOS/Linux. Never type an interpreter's full path (`C:\...\python.exe`); if no name answers, `scripts/run.cmd studio.py doctor` (Windows) / `scripts/run.sh` finds Python for you. Use a writable working folder for results. Use the host's active skill list to choose external tools. If the shell cannot run, use the available tools to make and check what you can.
+
+**FIRST: are you a small model** (Haiku, Luna, Helium, Flash, mini) **or is the user on a free plan?** Then after Decision 1 read `references/small-model.md` and follow only that. It uses finished games, reads far less and fails less.
+**Know the user's AI (once).** Before a game, video, web app or deck run `scripts/coach.py --task <game|tool|slides|motion|docs|data|webapp> --model "<your model name, if known>"` and show its lines. Plan unknown -> ask once, `coach.py --save-plan <plan>`. You cannot see the account or switch the model; say so. Same spot fixed twice in vain -> `--failed 2`.
 
 **Make three decisions, in this order. In each list take the FIRST line that matches and stop reading that list.**
 
@@ -25,7 +28,8 @@ Run scripts by the short command name: `py` on Windows (no `py`: `python`), `pyt
 |---|---|---|
 | 1 | a greeting or first message with no request | greet: run `scripts/studio.py doctor` for the current session; confirm host features separately, show the ready card (`references/studio-details.md` A). Nothing else |
 | 2 | 「하네스 없이」「그냥 네 방식대로」 | bare: use your usual search, creation and checking tools without Teacher Studio's production workflow. Decision 1 still holds |
-| 3 | VR·3D 체험, 앱스토어에 올리는 앱, 서버·로그인·회원·DB가 필요한 것, 영상 편집(자르기·자막) | scout: no tool of ours fits. Go straight to row 13; never webapp or game, even if it says 「앱」 |
+| 3 | VR·3D 체험, 앱스토어에 올리는 앱, 서버·로그인·회원·DB가 필요한 것, 영상 편집(자르기·자막) | scout: go straight to row 13; never webapp or game |
+| 3b | C++·파이썬·아두이노·Unity·스크래치 | `references/code-languages.md` |
 | 4 | 엑셀·CSV·설문·성적·가계부·매출 **파일** 분석, 그래프 | `teacher-data`. Never open or print raw rows yourself; its script reads the file |
 | 5 | **thinking, not a file**: 기획·계획·커리큘럼·운영안·아이디어·전략·「같이 짜 줘」, 조사·정리·리서치, 글쓰기·SNS 글·이름 짓기 | `references/co-plan.md`. A plan is not a video: 「유튜브 채널 기획」 never goes to teacher-motion |
 | 6 | 타이머(「5분」)·뽑기·모둠 나누기·대진표·점수판 | `teacher-class-tools` (spec -> `build_tool.py`) |
@@ -39,7 +43,6 @@ Run scripts by the short command name: `py` on Windows (no `py`: `python`), `pyt
 - Sending, sharing or changing a file that already exists stays with the skill that made it (「방금 만든 슬라이드를 단체방으로 보내 줘」 = slides, never docs); nothing new is made.
 - Two rows needed (「게임 + 그걸 소개하는 PPT」) -> do both, one after the other.
 - The user's logo, template, brand or reference file comes before our design (`references/user-colors.md`: `color_from.py` -> spec `design.palette_from`).
-- 전남 teacher, or 아이모두 / ai.jne.kr / JneGPT or one of its tools is mentioned -> after your own result, one line on the 아이모두 tool that also does it or keeps student data in the school platform (`references/iamodu.md`).
 - Never default to an AI-company house look (cream + terracotta + serif; white + blue-purple gradient + emoji hero). Checkers WARN on it. The user's own palette always wins.
 
 ## Decision 3 · HOW does the first reply end? (first line that matches)
@@ -89,14 +92,7 @@ Switch table (what the user says -> what you set -> the one caution line): `refe
 ## First-time setup
 `scripts/prefs.py show` says 「아직 없음」 -> a clear request builds first with the defaults (중학교·전과목·칠판 TV) and mentions it; a vague one asks level / subject / device inside the one question round (「네」 = `prefs.py defaults`; else `prefs.py set --level … --subject … --device board|phone|tablet|pc`). No student data is stored. 「설정 바꿔 줘」 -> `prefs.py reset`.
 
-## Files
-| File | What |
-|---|---|
-| `scripts/build_webapp.py` · `check_webapp.py` | web app from a spec + its check (`references/webapp.md`) |
-| `scripts/direction.py` · `references/direction-step.md` · `ask-first.md` | vague requests: 3 pitches, mood cards, one question round |
-| `scripts/coplan.py` · `references/co-plan.md` | one-page plan / research draft |
-| `scripts/storyboard.py` · `deliver.py` · `env_programs.py` · `references/pipeline.md` · `pipeline-types.md` · `classroom-use.md` | 콘티 sheet, 배포·활용 꾸러미 (`--use`), programs on this PC, the 6 stages per type |
-| `scripts/skill_scout.py` · `references/skill-scout.md` · `recommended-skills.json` | other skills: find, verify, log |
-| `scripts/diagnose.py` · `references/vague-fix.md` · `learn-from-reference.md` · `user-colors.md` | complaints, references, the user's colours |
-| `scripts/prefs.py` · `doctor.py` · `references/studio-details.md` | prefs, environment check, ready card, cannot-do table |
+## Files (not named above)
+- Web app: `scripts/build_webapp.py` · `check_webapp.py`. Vague request: `direction.py`, `ask-first.md`. Plan: `coplan.py`. Complaints: `diagnose.py`, `learn-from-reference.md`. Steps per type: `pipeline-types.md`, `env_programs.py`. Other skills: `recommended-skills.json`.
+- Which model, usage, reasons: `scripts/coach.py`. Environment: `prefs.py` · `doctor.py` · `studio-details.md`.
 Look rules: `shared/design/DESIGN-RULES.md`
