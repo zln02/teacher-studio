@@ -49,6 +49,14 @@ class DirectionTests(unittest.TestCase):
         self.assertFalse(d["vague"])
         self.assertEqual((d["mode"], d["question_budget"]), ("build_now", 0))
 
+    def test_named_tools_and_games_are_built_without_idle_questions(self):
+        for req in ("모둠 활동 타이머 만들어 줘. 5분으로 시작해 줘.", "1번부터 28번까지 번호 뽑기 만들어 줘", "26명을 6모둠으로 나누는 프로그램 만들어 줘",
+                    "체육대회 피구 대진표 만들어 줘. 8팀이야.", "모둠 활동 점수판 만들어 줘. 팀은 3팀이야.",
+                    "초4 과학 지구와 달 말판 놀이 만들어 줘. 3팀이야.", "중2 국어 품사 종 울리기 만들어 줘. 한 명씩 할 거야."):
+            d = direction.build(req, {})
+            self.assertEqual((d["mode"], d["quick_ask"]), ("build_now", ""), req)
+        self.assertIn("날짜가 언제인가요?", direction.build("우리 학교 가을 축제 홍보 영상 만들어 줘. 30초야.", {})["quick_ask"])
+
     def test_vague_requests_get_direction(self):
         for req in ("느낌 있게 발표자료", "수업 시작용 뭐 재밌는 거", "보드게임 만들어 줘"):
             d = direction.build(req, PREFS)
