@@ -1,0 +1,54 @@
+{
+  "checked": "2026-12-23",
+  "note": "Prices in US dollars before tax. Update this file only; coach.py reads it. Model names are families because version numbers change often.",
+  "sources": [
+    "https://claude.com/pricing",
+    "https://learn.chatgpt.com/docs/pricing",
+    "https://learn.chatgpt.com/docs/models",
+    "https://antigravity.google/pricing/",
+    "https://antigravity.google/docs/models/"
+  ],
+  "ai": {
+    "claude": {
+      "name": "Claude",
+      "switch": "입력창 아래에 보이는 모델 이름을 눌러요. 명령창에서는 /model 을 써요.",
+      "models": {"haiku": ["Haiku", 1], "sonnet": ["Sonnet", 2], "opus": ["Opus", 3], "fable": ["Fable", 4]},
+      "plans": {
+        "free": {"name": "무료", "month": 0, "models": ["haiku", "sonnet"]},
+        "pro": {"name": "Pro", "month": 20, "year": 200, "models": ["haiku", "sonnet", "opus"]},
+        "max": {"name": "Max", "month": 100, "models": ["haiku", "sonnet", "opus", "fable"]},
+        "ultra": {"name": "Ultra", "month": 200, "models": ["haiku", "sonnet", "opus", "fable"]}
+      }
+    },
+    "codex": {
+      "name": "ChatGPT Codex",
+      "switch": "입력창 아래에서 모델을 골라요. 명령창에서는 /model 을 써요.",
+      "models": {"luna": ["Luna", 1], "sol": ["Sol", 2], "astra": ["Astra", 3]},
+      "plans": {
+        "free": {"name": "무료", "month": 0, "models": ["luna"]},
+        "go": {"name": "Go", "month": 8, "models": ["luna"]},
+        "plus": {"name": "Plus", "month": 20, "models": ["luna", "sol", "astra"]},
+        "pro": {"name": "Pro", "month": 100, "models": ["luna", "sol", "astra"]}
+      }
+    },
+    "antigravity": {
+      "name": "Google Antigravity",
+      "switch": "입력창 아래에서 모델을 골라요. 명령창에서는 /model 을 써요.",
+      "models": {"helium": ["Helium", 1], "hydrogen": ["Hydrogen", 1], "neon": ["Neon", 2], "carbon": ["Carbon", 2]},
+      "plans": {
+        "free": {"name": "무료", "month": 0, "models": ["helium", "hydrogen"]},
+        "pro": {"name": "Google AI Pro", "month": 19.99, "year": 199.99, "models": ["helium", "hydrogen", "neon", "carbon"]},
+        "ultra": {"name": "Google AI Ultra", "month": 99.99, "models": ["helium", "hydrogen", "neon", "carbon"]}
+      }
+    }
+  },
+  "tasks": {
+    "tool": {"name": "타이머·뽑기·점수판", "need": 1, "battery": 1, "why": "정해진 틀에 숫자와 이름만 넣으면 되기 때문이에요."},
+    "docs": {"name": "문서", "need": 1, "battery": 1, "why": "양식이 있어서 빈칸만 채우면 되기 때문이에요."},
+    "data": {"name": "표와 그래프", "need": 1, "battery": 1, "why": "계산은 AI가 아니라 도구가 하기 때문이에요."},
+    "game": {"name": "수업 게임", "need": 2, "battery": 2, "why": "문제와 정답, 놀이 규칙이 서로 맞아야 하기 때문이에요."},
+    "motion": {"name": "소개 영상", "need": 2, "battery": 2, "why": "장면 순서와 글을 함께 맞춰야 하기 때문이에요."},
+    "webapp": {"name": "수업 프로그램", "need": 2, "battery": 3, "why": "누르면 바뀌는 곳을 하나씩 맞춰야 하기 때문이에요."},
+    "slides": {"name": "발표자료", "need": 2, "battery": 3, "why": "여러 장의 글과 그림을 이어지게 만들어야 하기 때문이에요."}
+  }
+}
