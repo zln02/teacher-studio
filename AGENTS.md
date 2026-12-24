@@ -2,7 +2,7 @@
 
 이 저장소는 **교사 스튜디오**: 코딩을 모르는 선생님을 위한 수업 자료 하네스(Agent Skills 모음)입니다.
 
-- 선생님이 설치를 부탁하면 → [`INSTALL.md`](INSTALL.md)를 처음부터 그대로 따른다.
+- 선생님이 설치·준비를 부탁하거나 이 저장소 주소만 줬으면 → [`START.md`](START.md)를 그대로 따른다(문제가 생기면 [`INSTALL.md`](INSTALL.md)).
 - 「교사 스튜디오 시작」, 수업 자료 새로 만들기, 수업 도구에 해당하면 → [`skills/teacher-studio/SKILL.md`](skills/teacher-studio/SKILL.md)부터 읽는다 (준비 카드 · 환경 확인 · 미사일 고르기).
 - 기존 저장소 코드 수정이나 사용자가 다른 도구를 정한 작업은 해당 지시를 따른다. 저장소 밖에서는 설치한 스킬 설명이 입구다.
 - 스크립트는 Windows에서 `py`(없으면 `python`), macOS·Linux에서는 `python3`로 실제 버전을 확인해 실행한다.

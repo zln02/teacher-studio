@@ -207,6 +207,19 @@
 
 ## 🚀 시작하기 (주문 한 줄)
 
+쓰는 AI의 대화창에 **이 문장 하나만** 붙여 넣으세요. 내려받기, 설치, 설정은 AI가 알아서 해요.
+
+```text
+https://github.com/zln02/teacher-studio 를 내려받아 START.md대로 준비해 줘. 나는 선생님이고 코딩은 몰라. 설치와 설정은 네가 알아서 해 줘.
+```
+
+- **Claude**(무료 포함): 설정 → Capabilities에서 코드 실행이 켜져 있어야 해요. 채팅에서는 설치 없이 바로 쓰고, 새 대화를 열면 문장을 한 번 더 붙여요.
+- **ChatGPT**: 컴퓨터용 앱의 **Codex**에서 붙여요. 한 번만 하면 계속 남아요.
+- AI가 「내려받을 수 없다」고 하면 [가방 파일](dist/teacher-studio-bag.zip)을 받아 대화창에 끌어다 놓고 「START.md대로 준비해 줘」라고 말하세요.
+
+<details>
+<summary><b>다른 방법으로 설치하기</b></summary>
+
 앱에서 사용할 수 있는 방법 **하나**를 고르세요. 도구 8개는 서로 연결돼 있어서 같은 버전으로 전부 설치해야 해요.
 
 | 사용하는 환경 | 설치 방법 |
@@ -215,8 +228,10 @@
 | Claude 앱·웹에서 스킬 파일을 올릴 수 있는 경우 | [배포 폴더](dist/)의 ZIP 8개를 하나씩 올려요. 자료를 만들려면 코드 실행도 켜야 해요. |
 | 직접 설치하거나 업데이트할 때 | [설치 안내](INSTALL.md)에서 Windows 또는 macOS 절차와 설치 확인 방법을 보세요. |
 
-<details open>
-<summary><b>💻 Claude Code 또는 Codex를 쓰는 경우</b> (권장)</summary>
+</details>
+
+<details>
+<summary><b>💻 Claude Code 또는 Codex에 직접 설치하는 경우</b></summary>
 
 ```text
 https://github.com/zln02/teacher-studio 의 INSTALL.md를 읽고 그대로 설치해 줘. 나는 선생님이고 코딩은 몰라.
@@ -234,24 +249,24 @@ https://github.com/zln02/teacher-studio 의 INSTALL.md를 읽고 그대로 설�
 </details>
 
 <details>
-<summary><b>🧭 앱별 설치 방법 한눈에 보기</b> (2026-11-19 기준 · 앱 버전과 관리자 설정에 따라 달라질 수 있어요)</summary>
+<summary><b>🧭 앱별 설치 방법 한눈에 보기</b> (2026-12-23 기준 · 앱 버전과 관리자 설정에 따라 달라질 수 있어요)</summary>
 
 | 쓰는 곳 | 방법 | 알아 둘 점 |
 |---|---|---|
-| Claude 데스크톱 · Cowork / Code 탭 | Customize → Plugins → Add marketplace → `zln02/teacher-studio` | Cowork·플러그인은 유료(Pro 이상). Team·Enterprise는 관리자 허용이 필요해요 |
-| Claude Chat 탭 | ZIP 8개를 Customize → Skills에 올리고 Settings → Capabilities에서 코드 실행 켜기 | 링크로 설치할 수 없어요 |
+| Claude 앱·웹 (Chat, Cowork) | 왼쪽 메뉴의 Plugins → Add → Add marketplace → Add from a repository → `zln02/teacher-studio` | [공식 안내](https://support.claude.com/en/articles/13837440-use-plugins-in-claude-cowork)로는 플러그인을 모든 요금제에서 써요(Cowork 탭은 Pro 이상). Team·Enterprise는 관리자 허용이 필요해요 |
+| 주소로 안 붙을 때 | [가방 파일](dist/teacher-studio-bag.zip)을 대화창에 끌어다 놓고 「이 파일을 풀어서 START.md대로 준비해 줘」라고 말하기 | 예전 화면이면 Customize → Skills → + → Create skill → Upload a skill에서 ZIP 8개를 하나씩 올려요 |
 | ChatGPT 개인 계정 | **Codex 앱**: 스킬 폴더 `~/.agents/skills`, skill-installer에 GitHub 폴더 주소, 또는 플러그인 | 일반 ChatGPT 화면에는 개인용 설치가 없어요 |
 | ChatGPT Business·Enterprise·Edu | Skills 파일 업로드 | 관리자가 허용해야 해요 |
 | Gemini 앱 | SKILL.md 형식 Skills 업로드 (2026-10부터) | 도구(스크립트)를 못 돌리면 결과가 제한적이에요 |
-| Gemini CLI | `gemini skills install https://github.com/zln02/teacher-studio` | 개발자용 |
+| Google Antigravity | 작업 폴더의 `.agents/skills`에 스킬 폴더 8개를 넣는 방식 | **아직 끝까지 시험하지 못했어요.** 개인 구글 계정은 무료로 쓰고, 학교 Workspace 요금제에는 들어 있지 않아요. 예전 Gemini CLI의 개인 무료 사용은 2026-06-18에 끝났어요 |
 </details>
 
 <details>
 <summary><b>💬 Claude 앱 Chat(claude.ai)을 쓰는 경우</b></summary>
 
-1. 이 페이지의 [`dist/`](dist/) 폴더에서 ZIP 파일(묶음 파일) 8개를 받습니다: `teacher-studio` · `teacher-game` · `teacher-slides` · `teacher-motion` · `teacher-law` · `teacher-class-tools` · `teacher-data` · `teacher-docs`
-2. Claude 앱 → **Customize(맞춤 설정) → Skills** 에서 ZIP을 하나씩 올립니다. (메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요)
-3. **설정 → Capabilities** 에서 코드 실행(AI가 도구를 직접 돌리는 기능)·파일 만들기가 켜져 있는지 확인합니다. (기본은 켜짐)
+1. 왼쪽 메뉴의 **Plugins → Add → Add marketplace → Add from a repository** 에 `zln02/teacher-studio` 를 넣습니다. 목록에 나온 「교사 스튜디오」를 추가합니다.
+2. 안 되면 [가방 파일](dist/teacher-studio-bag.zip)을 받아 대화창에 끌어다 놓고 「이 파일을 풀어서 START.md대로 준비해 줘」라고 말합니다. (왼쪽에 Customize만 보이는 예전 화면이면 [`dist/`](dist/)의 ZIP 8개를 Customize → Skills → + → Create skill → Upload a skill에서 하나씩 올립니다)
+3. **설정 → Capabilities** 에서 코드 실행·파일 만들기(Code execution and file creation)가 켜져 있는지 확인합니다. AI가 도구를 직접 돌려 파일을 만들기 때문입니다.
 4. 새 대화에서 **「교사 스튜디오 시작」** 이라고 말합니다.
 </details>
 
@@ -308,13 +323,13 @@ https://github.com/zln02/teacher-studio 의 INSTALL.md를 읽고 그대로 설�
 
 | | Claude 앱·웹 | Claude Code | Codex |
 |---|---|---|---|
-| 설치 | Chat은 설정에서 ZIP 8개 올리기 (Cowork·Code 탭은 링크 한 줄) | 설치 한 줄 → `~/.claude/skills` | 설치 한 줄 → `~/.agents/skills` |
+| 설치 | Plugins에 주소 한 줄 (안 되면 한 파일 묶음 올리기) | 설치 한 줄 → `~/.claude/skills` | 설치 한 줄 → `~/.agents/skills` |
 | 만들기 + 자동 점검 | ✅ 코드 실행(AI가 도구를 직접 돌리는 기능) 켜기 | ✅ | ✅ |
 | 결과 받는 법 | 오른쪽 미리보기·다운로드 (클라우드에서 만들어 내 컴퓨터 폴더에는 직접 못 써요) | 내 컴퓨터에 파일로 저장, 크롬 자동 열기 | 내 컴퓨터에 파일로 저장, 크롬 열기 |
 | 공유 링크·QR | ✅ 「게시」 | ➖ 파일로 전달 | ➖ 파일로 전달 |
 | 영상 파일 | 🎥 크롬 녹화(.webm) — 인터넷이 제한돼 MP4 변환 도구(ffmpeg)는 안 될 가능성이 커요 | ✅ MP4 (처음 요청할 때 영상 도구(ffmpeg) 설치, 약 150MB) | ✅ MP4 (처음 요청할 때 설치, 인터넷 허용 필요) |
 | 법률 안내 최신 확인 | ✅ 웹 검색 켜기 | ✅ 기본 내장 | ⚠️ 「live」 웹 검색 필요 |
-| 무료 요금제 (2026-11-18 기준) | 스킬·코드 실행 지원, Cowork·플러그인은 유료 Pro 이상 | 구독 또는 API 키(프로그램 연결용 열쇠) 필요 | 무료·Go 포함 (한도 비공개) |
+| 무료 요금제 (2026-12-23 기준) | 스킬·코드 실행 지원, Cowork는 유료 Pro 이상 | Pro 이상 구독 또는 API 키(프로그램 연결용 열쇠) 필요 | 무료·Go 포함, 가벼운 Luna 모델 (순서대로 열리는 중) |
 
 > 🧭 **Codex 팁** · 학교 관리 기기에서는 허용된 권한 안에서 설치하세요. 웹 검색, 파일 저장, 미리 보기는 각각 사용할 수 있는지 확인해 주세요. [설치 후 확인 방법](INSTALL.md)
 
@@ -383,9 +398,9 @@ flowchart LR
 
 <details><summary><b>무료 계정으로도 되나요?</b></summary>
 
-저장한 HTML 파일은 계정 없이 열 수 있어요. 자료를 만드는 데 필요한 기능은 요금제와 관리자 설정에 따라 달라져요. 아래는 2026-11-18 기준이에요.
+저장한 HTML 파일은 계정 없이 열 수 있어요. 자료를 만드는 데 필요한 기능은 요금제와 관리자 설정에 따라 달라져요. 아래는 2026-12-23 공식 안내 기준이에요.
 
-- **Claude** · Chat의 ZIP 스킬 업로드와 코드 실행은 무료 요금제에 포함됐어요. Cowork와 플러그인은 Pro 이상에서 지원하고 Team·Enterprise에서는 관리자 허용이 필요해요. [스킬 안내](https://support.claude.com/en/articles/12512180) · [파일 만들기](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)
+- **Claude** · 스킬, 플러그인, 코드 실행은 무료 요금제에서도 쓸 수 있어요. Cowork 탭과 Claude Code는 Pro 이상이고, Team·Enterprise에서는 관리자 허용이 필요해요. [스킬 안내](https://support.claude.com/en/articles/12512180) · [플러그인 안내](https://support.claude.com/en/articles/13837440-use-plugins-in-claude-cowork) · [파일 만들기](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)
 - **ChatGPT와 Codex** · 개인 계정은 무료·Go 요금제에서도 Codex 앱을 쓸 수 있었어요. 일반 ChatGPT의 Skills는 Business·Enterprise·Edu에서 관리자가 허용할 때 이용할 수 있었어요. [요금 안내](https://learn.chatgpt.com/docs/pricing)
 
 사용량이 제한된 환경을 고려해 게임과 발표 자료는 미리 준비한 틀에 내용을 넣는 방식으로 만들어요.

@@ -6,7 +6,7 @@
 
 - **Codex 앱·명령 창·편집기**에서 이 저장소를 열었다면 아래 순서를 실행한다. 사용자 스킬 위치는 Windows에서 `$HOME/.agents/skills`, macOS에서 `~/.agents/skills`다.
 - **Claude Code**는 같은 순서에서 `--agent claude-code`를 쓴다. 사용자 스킬 위치는 `~/.claude/skills`다.
-- **Claude 앱·웹**에서 스킬 올리기와 파일 실행 기능을 실제로 사용할 수 있다면, [배포](dist/)에서 같은 출시 버전의 ZIP 8개를 올린다.
+- **Claude 앱·웹**에서 스킬 올리기와 파일 실행 기능을 실제로 사용할 수 있다면, Plugins > Add에 `zln02/teacher-studio`를 넣거나 [가방 파일](dist/teacher-studio-bag.zip)을 대화창에 끌어다 놓는다. 예전 화면이면 [배포](dist/)의 ZIP 8개를 올린다.
 - 일반 대화와 관리형 환경에서는 스킬 목록, 명령 실행, 파일 저장이 서로 다른 기능이다. 앱에서 확인한 범위만 안내한다. Codex 공개 플러그인 배포 상태와 관계없이 아래 사용자 폴더 설치를 쓸 수 있다.
 
 선생님께 「교사 스튜디오 설치를 시작할게요.」라고 알린다.

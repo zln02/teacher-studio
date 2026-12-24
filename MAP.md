@@ -47,8 +47,8 @@
 선생님 말 해석(shared/teacher-language) → 빠진 것만 묻기 → 기획 한 장 확인 → 부품으로 제작 → 자동 점검 → 화면으로 보여 주기 → 고치기 → 나누기·보관 안내
 
 ## 5. 어디서든 쓰기 (이식성 규칙)
-- 형식: 모든 칸은 **Agent Skills 표준(SKILL.md)** 폴더 → Claude(웹·앱·Claude Code), Codex, Gemini CLI, Cursor 등 SKILL.md 지원 도구에서 그대로 읽힌다.
-- 설치: claude.ai는 「설정 > 스킬」에 칸별 zip 올리기 또는 작업 공간에서 내려받기 / Claude Code·Codex는 skills 폴더에 복사(또는 `npx skills add <repo>`).
+- 형식: 모든 칸은 **Agent Skills 표준(SKILL.md)** 폴더 → Claude(웹·앱·Claude Code), Codex, Antigravity, Cursor 등 SKILL.md 지원 도구에서 그대로 읽힌다.
+- 설치: claude.ai는 「Plugins > Add」에 저장소 주소 넣기 또는 한 파일 묶음 올리기 / Claude Code·Codex는 skills 폴더에 복사(또는 `npx skills add <repo>`).
 - 결과물은 **파일 하나(HTML)**: 고급 프로그램(anime.js 등)과 한글 글꼴(TS Sans = Pretendard 잘라낸 것, Noto Serif KR. 쓰는 글자만)은 파일 안에 넣어 인터넷·설치 없이 크롬만 있으면 열린다. 장식 글꼴(검은고딕 등)만 Google Fonts(없으면 넣어 둔 Noto로 대체).
 - 무거운 도구는 있을 때만: MP4 정확 렌더(Playwright+ffmpeg), HyperFrames(Apache-2.0, 0.9.x 매일 바뀜 → 쓰면 버전 고정). 없으면 페이지의 🎥 버튼(크롬 탭 녹화 → .webm).
 - 라이선스: 넣는 프로그램은 MIT·ISC·Apache·OFL·CC0만 (axe-core MPL-2.0은 점검기 전용·수정 없이). GSAP은 저장소에 넣지 않고, 「더 화려하게」가 필요할 때만 공식 CDN에서 보는 순간 불러온다 (GSAP 자체 약관).
