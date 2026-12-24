@@ -47,10 +47,10 @@ HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
 QUICK = ["알아서", "바로", "그냥 해", "빨리 만들", "대충"]
 KINDS = {  # kind -> (words, skill/route)
-    "game": (["게임", "퀴즈", "방탈출", "빙고", "보드게임", "미션", "ox", "OX", "골든벨", "짝 맞추기", "끌어서"], "teacher-game"),
-    "slides": (["슬라이드", "ppt", "PPT", "피피티", "발표자료", "발표 자료", "발표", "연수 자료", "강의안", "학부모 총회", "학부모 안내"], "teacher-slides"),
-    "motion": (["영상", "오프닝", "카운트다운", "시작 화면", "애니메이션", "홍보 영상", "소개 영상"], "teacher-motion"),
-    "tools": (["타이머", "뽑기", "모둠 나누기", "모둠 만들", "대진표", "점수판", "자리 바꾸기"], "teacher-class-tools"),
+    "game": (["게임", "퀴즈", "방탈출", "빙고", "보드게임", "미션", "ox", "OX", "골든벨", "짝 맞추기", "끌어서", "종 울리기", "말판", "서바이벌"], "teacher-game"),
+    "slides": (["슬라이드", "ppt", "PPT", "피피티", "발표자료", "발표 자료", "발표", "연수 자료", "강의안", "학부모 총회", "학부모 안내", "안내 화면"], "teacher-slides"),
+    "motion": (["영상", "오프닝", "카운트다운", "시작 화면", "애니메이션", "홍보 영상", "소개 영상", "띄울 화면"], "teacher-motion"),
+    "tools": (["타이머", "뽑기", "모둠 나누기", "모둠 만들", "모둠으로 나누", "대진표", "점수판", "자리 바꾸기"], "teacher-class-tools"),
     "data": (["엑셀", "csv", "CSV", "xlsx", "설문", "그래프", "성적 분석", "가계부", "매출"], "teacher-data"),
     "plan": (["기획", "계획", "아이디어", "운영안", "커리큘럼", "채널", "행사 준비", "조사", "리서치", "분석해", "정리해"], "co-plan"),
 }
@@ -145,7 +145,7 @@ def topic_left(req: str) -> str:
 
 # 일상 · 업무 · 수업: the same five questions, with defaults that fit who is asking (a teacher's lesson, an office task, a family day).
 DOMAIN_WORDS = {
-    "class": ["수업", "학생", "우리 반", "학급", "차시", "단원", "교과", "복습", "도입", "형성평가", "시험", "학습", "수행평가", "아이들"],
+    "class": ["수업", "학생", "우리 반", "우리 학교", "학급", "차시", "단원", "교과", "복습", "도입", "형성평가", "시험", "학습", "수행평가", "아이들"],
     "work": ["업무", "회의", "보고", "교직원", "직원", "동료", "공문", "결재", "부서", "회사", "팀", "가정통신문", "안내문", "연수", "행정", "예산", "실적", "민원", "교무"],
     "daily": ["가족", "친구", "동호회", "여행", "생일", "취미", "결혼", "우리 집", "개인", "주말", "모임", "아이와"],
 }
@@ -204,7 +204,7 @@ OUTPUT_WORDS = re.compile(r"웹페이지|페이지|홈페이지|안내문|가정
 
 
 def is_vague(request: str, facts: dict, cov: list[dict]) -> bool:
-    if facts["quick"]:
+    if facts["quick"] or facts["kind"] == "tools":  # 타이머·뽑기·점수판 names the whole job: never a pitch round
         return False
     known = {c["key"] for c in cov if c["status"] == "known"}
     if not facts["kind"]:
@@ -335,7 +335,7 @@ USE_SAID = re.compile(r"(수업|회의|보고|행사|연수|모임|여행|발표
 
 # facts only the user knows that change the result (the fair comparison 2026-11-22: dates, the number of 모둠 were invented or assumed)
 DATE_SAID = re.compile(r"\d{1,2}\s*월\s*\d{0,2}|(?<!박 )(?<!박)\d{1,2}\s*일(?!\s*(?:정|간|차))|\d{4}\s*[.-]\s*\d|오늘|내일|모레|[월화수목금토일]요일|\d{1,2}\s*[./]\s*\d{1,2}")
-NEEDS_DATE = re.compile(r"안내문|가정통신문|통신문|공문|일정|행사|점검|설명회|총회|초대|모집|여행|소풍|체험|대회|발표회")
+NEEDS_DATE = re.compile(r"안내문|가정통신문|통신문|공문|일정|행사|점검|설명회|총회|초대|모집|여행|소풍|체험|대회|발표회|축제")
 TEAMS_WORD = re.compile(r"모둠|팀\s*(?:대항|대결|전)|대항전|대항|대결")
 TEAMS_SAID = re.compile(r"\d+\s*(?:개\s*)?(?:모둠|팀|조)|(?:모둠|팀|조)\s*\d+|[두세네다섯여섯]\s*(?:모둠|팀)|개인전|혼자")
 
@@ -491,7 +491,9 @@ def build(request: str, prefs: dict | None = None, seed: int = 0, palette: dict 
     route = "co-plan" if facts["kind"] == "plan" else ("make" if facts["kind"] else "unknown")
     # 먼저 묻기: a clear or 「알아서」 request still gets at most two questions in ONE message, the facts only the user knows first
     # (date, number of 모둠), then who watches / where it is used (「알아서」: both; a clear request: who watches only)
-    if facts["quick"] or not vague:
+    if facts["kind"] == "tools":  # who watches or how many 모둠 changes nothing in a timer, picker, bracket or scoreboard: just make it
+        essentials = []
+    elif facts["quick"] or not vague:
         base = essential_questions(cov, request)
         if not facts["quick"]:
             base = [q for q in base if q["key"] == "audience"]
