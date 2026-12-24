@@ -106,8 +106,10 @@ class NoBrowser(unittest.TestCase):
         self.assertEqual(r.returncode, 0, out[-1500:])
         self.assertIn("READY", out)
         self.assertEqual(out.count(workdir.NO_BROWSER + " "), 1, "the no-browser line is said once")
-        self.assertTrue((SCRATCH / "review" / "수업-sketch-sheet.png").is_file())
-        self.assertGreater((SCRATCH / "review" / "수업-sketch-sheet.png").stat().st_size, 20000)
+        # LibreOffice가 있는 컴퓨터에서는 어림 그림 대신 실제처럼 그린 그림이 나온다
+        sheet = SCRATCH / "review" / ("수업-sheet.png" if "LibreOffice로 실제처럼" in out else "수업-sketch-sheet.png")
+        self.assertTrue(sheet.is_file())
+        self.assertGreater(sheet.stat().st_size, 20000)
         self.assertFalse((SCRATCH / workdir.WORK_NAME).exists())
         self.assertNotIn("Traceback", out)
 
