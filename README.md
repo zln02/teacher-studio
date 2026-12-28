@@ -1,27 +1,20 @@
-<div align="center">
+# 수업 자료 제작 도구 · 교사 스튜디오
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-  <img src="docs/assets/banner-light.svg" alt="교사 스튜디오 · 수업 자료 만들기" width="100%">
-</picture>
+**Claude나 Codex에 수업 주제를 알려 주면 퀴즈 게임과 발표 자료를 만들 수 있어요.** 게임은 HTML 파일 하나로 저장해 인터넷이 없는 교실에서도 실행할 수 있어요.
 
-<a href="README.en.md">English</a> · 한국어
+[**설치하기**](INSTALL.md)　·　[**수업 자료 시연**](https://zln02.github.io/demo.html#s5)　·　[요청 예시](#examples)　·　[검사 방법](#how)　·　[English](README.en.md)
 
-# 교사 스튜디오
+> 5학년 과학 태양계 퀴즈쇼 만들어 줘. 모둠별로 점수를 세고 정답마다 해설도 보여 줘.
 
-**수업 주제와 진행 방식을 말하면 Claude나 Codex에서 게임·발표 자료·교실 도구를 만들 수 있어요.**
+<a href="https://zln02.github.io/#studio"><img src="https://zln02.github.io/img/portfolio/studio.png" width="480" alt="수업 자료 요청과 완성된 퀴즈 게임 예시"></a>
 
-「5학년 과학 태양계 퀴즈쇼 만들어 줘. 모둠별로 점수를 세고 정답마다 해설도 보여 줘.」
+## 수업 전에 확인할 것
 
-[**수업 자료 시연**](https://zln02.github.io/demo.html#s5)　·　[**설치 안내**](INSTALL.md)　·　[**어떻게 만들었나**](#how)
+1. **만들 때**　코드 실행과 파일 저장이 가능한 앱에서 [설치 안내](#install)를 따라 스킬을 설치하고 새 대화에 위 문장을 입력하세요.
+2. **게임을 받을 때**　AI가 문제와 해설을 기획하면 미리 시험한 부품으로 게임을 조립해요. 브라우저 검사 환경이 있으면 마지막 문제까지 자동으로 실행해요. 환경이 없으면 이 검사는 건너뛰어요.
+3. **교실에서**　저장한 파일을 수업에 쓸 기기에서 열고, 화면과 버튼이 잘 작동하는지 확인하세요. 정답과 해설이 수업 내용에 맞는지도 직접 확인해 주세요.
 
-</div>
-
-- **누가, 왜** · 중학교에서 AI교육 코디네이터로 일하며 혼자 만들었어요. 코딩을 모르는 선생님도 한 줄로 자료를 만들 수 있게요.
-- **어떻게** · AI는 짧은 기획서만 써요. 조립과 점검은 늘 같은 코드가 하고, 통과한 것만 보여 드려요.
-- **재 보니** · 과제 8개로 그냥 AI와 비교했더니 전체로는 비겼어요. 가정통신문, 게임, 처음 보는 부탁은 이 도구가 나았고, 발표자료는 그냥 AI가 나았어요. ([비교 기록](docs/research/ceiling-eval-2026-11/README.md))
-
-### 어떤 자료가 필요한가요?
+## 어떤 자료가 필요한가요?
 
 | 하고 싶은 일 | 확인할 예시 |
 | --- | --- |
@@ -42,7 +35,8 @@
 
 </details>
 
-**처음에는 5분 타이머로 시험해 보세요.**
+<details>
+<summary><strong>더 간단한 예시로 설치를 확인하려면 5분 타이머를 만들어 보세요</strong></summary>
 
 1. [설치 안내](INSTALL.md)에서 쓰고 있는 앱을 고르고 같은 버전의 스킬 8개를 설치해요. 자료를 만들 때는 코드 실행과 파일 저장 권한이 필요해요.
 2. 새 대화에서 **「5분 타이머 만들어 줘」**라고 요청하고 HTML 파일을 저장해요.
@@ -50,28 +44,32 @@
 
 > 저장한 타이머는 AI 계정이나 인터넷 없이도 열 수 있어요. [타이머 제작 도구](skills/teacher-class-tools/scripts/build_tool.py#L153-L160)는 가능하면 한글 글꼴을 파일에 넣고, 넣지 못하면 기기의 기본 글꼴을 써요. 영상의 MP4 저장 여부는 앱에 따라 달라요. 수업 전에 내용과 출처, 개인정보가 드러나는 부분을 직접 확인해 주세요.
 
+</details>
+
 ---
 
 <a id="how"></a>
 
-## 🧪 어떻게 만들었고, 그냥 AI보다 나은가요
+## 무엇을 자동으로 검사하나요?
 
-| 단계 | 한 일 | 정한 것 |
-| --- | --- | --- |
-| **BX** 왜 이 일을 하나 | 코딩을 모르는 선생님을 첫 사용자로 정함 | 한 줄로 부탁하면 되고, 개발 용어는 쓰지 않아요 · [기록](docs/decisions/0010-identity-teacher-first.md) |
-| **CX** 누가 무엇이 불편한가 | 교실의 오래된 컴퓨터와 전자칠판에 맞춤 | 학생 이름이나 성적을 넣는 칸은 만들지 않아요 · [기록](docs/decisions/0006-student-privacy-no-student-ai.md) |
-| **DX** 무엇을 어떻게 만드나 | AI는 짧은 기획서만 쓰고, 코드가 부품을 조립해 점검 | 점검을 통과한 것만 보여 드려요 · [기록](docs/decisions/0002-ai-writes-short-spec.md) |
-| **AX** AI를 어떻게 확인하나 | 과제 8개를 AI 모델 두 개로, 이 도구를 쓸 때와 안 쓸 때를 비교. 어느 쪽인지 가리고 심사 | 잘하는 일에만 끼어들어요 · [평가](docs/research/ceiling-eval-2026-11/README.md) |
+중학교에서 AI 교육을 지원하던 박진영이 기획부터 구현과 평가까지 맡은 개인 프로젝트입니다. 수업 중에 게임이 멈춰도 교사가 코드를 고치기는 어렵습니다. 그래서 게임 코드를 매번 새로 생성하는 대신 [검증한 부품을 조립](docs/decisions/0002-ai-writes-short-spec.md)하고 [브라우저에서 게임을 실행](skills/teacher-game/scripts/check_game.py#L363-L430)해 진행 오류와 화면 잘림을 찾도록 했습니다. 새로운 게임 방식을 지원하려면 그에 맞는 부품을 추가해야 합니다.
 
-**두 모델에서 모두 이긴 것** · 한글 가정통신문, 처음 보는 부탁, 복습 게임이에요.<br>
-**두 모델에서 모두 진 것** · 수업 발표자료, 공공 발표자료, PDF 안내문이에요. 고친 뒤 작은 모델로 다시 재니 점수 차이가 1.12점에서 0.09점으로 줄었어요. ([다시 잰 기록](docs/research/ceiling-eval-2026-11/rerun-ppt-pdf.md))<br>
-**모델마다 갈린 것** · 홍보 발표자료와 수학 프로그램이에요.
+[설계 과정과 실행 화면](https://zln02.github.io/#studio) · [교사 중심 설계](docs/decisions/0010-identity-teacher-first.md) · [학생 정보 보호 원칙](docs/decisions/0006-student-privacy-no-student-ai.md)
+
+<details>
+<summary><strong>일반 AI와 같은 과제를 비교한 결과와 한계</strong></summary>
+
+과제 8개를 두 모델에서 각각 한 번씩 실행했습니다. [공통 자동 검사](docs/research/ceiling-eval-2026-11/README.md)에서 문제가 하나 이상 발견된 자료는 일반 AI가 16개 중 11개, 교사 스튜디오가 16개 중 8개였습니다. **복습 게임만 보면 두 방식 모두 지적이 2건**이었습니다. 실제 수업 중 오류나 교사의 준비 시간이 줄었는지는 측정하지 않았습니다.
+
+어느 방식으로 만든 자료인지 알리지 않고 AI에 채점을 맡겼을 때는 두 방식의 평균 점수가 비슷했습니다. 두 모델에서 모두 교사 스튜디오의 점수가 높았던 과제는 한글 가정통신문, 처음 보는 요청, 복습 게임이었습니다. 일반 AI는 수업 발표 자료, 공공 발표 자료, PDF 안내문에서 앞섰습니다. 홍보 발표 자료와 수학 프로그램은 모델에 따라 달랐습니다. [발표 자료와 PDF를 수정한 뒤 다시 평가한 기록](docs/research/ceiling-eval-2026-11/rerun-ppt-pdf.md)
 
 **고칠 점**
 
 - [ ] 과제마다 한 번씩만 돌렸어요. 여러 번 돌려 평균을 내야 작은 차이를 믿을 수 있어요.
 - [ ] 심사도 AI가 했어요. 선생님께 어느 쪽이 나은지 직접 여쭤봐야 해요.
 - [ ] 발표자료는 아직 그냥 AI에게 맡기는 편과 비슷해요.
+
+</details>
 
 ---
 
@@ -417,7 +415,7 @@ flowchart LR
 - [ ] 🎮 게임 추가 (보드게임·타워 디펜스·탐험 지도)
 - [ ] 🖼 참고 사진·영상 → 새 디자인 자동 만들기
 
-원하는 기능이 있으면 [요청하기](../../issues/new/choose)로 알려 주세요.
+원하는 기능이 있으면 [요청하기](https://github.com/zln02/teacher-studio/issues/new/choose)로 알려 주세요.
 
 ---
 
@@ -477,8 +475,8 @@ Claude 앱에서는 「게시」로 링크·QR을, 그 밖에는 HTML 파일을 
 
 ## 🤝 함께 만들기
 
-- 💡 [기능 요청](../../issues/new?template=request.yml) — 선생님 말로 적어 주세요
-- 🐞 [안 되는 부분 알리기](../../issues/new?template=bug.yml) — 캡처 한 장이면 충분해요
+- 💡 [기능 요청](https://github.com/zln02/teacher-studio/issues/new?template=request.yml) — 선생님 말로 적어 주세요
+- 🐞 [안 되는 부분 알리기](https://github.com/zln02/teacher-studio/issues/new?template=bug.yml) — 캡처 한 장이면 충분해요
 - 🛠 개발 참여: [docs/how-it-works.md](docs/how-it-works.md) · [CHANGELOG](CHANGELOG.md)
 
 ## 👤 만든 사람
@@ -486,6 +484,16 @@ Claude 앱에서는 「게시」로 링크·QR을, 그 밖에는 HTML 파일을 
 박진영 ([zln02](https://github.com/zln02))
 
 이 이름과 배너는 원작자 허락 없이 원본처럼 쓸 수 없어요 (Apache-2.0 제6조 — 상표 사용권은 주지 않아요).
+
+<details>
+<summary>프로젝트 배너</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img src="docs/assets/banner-light.svg" alt="교사 스튜디오 · 수업 자료 만들기" width="100%">
+</picture>
+
+</details>
 
 ## 📜 라이선스·고마운 분들
 
